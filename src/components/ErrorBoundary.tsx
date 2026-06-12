@@ -25,10 +25,17 @@ export class ErrorBoundary extends Component<Props, State> {
       /Loading chunk|dynamically imported module|Importing a module script failed|Failed to fetch/i.test(
         error.message,
       )
-    if (isChunkError && !sessionStorage.getItem('chunk-reloaded')) {
-      sessionStorage.setItem('chunk-reloaded', '1')
-      window.location.reload()
-      return
+    // Recover from stale chunks after a redeploy by reloading once to pick up the
+    // new asset manifest. Guard on a recent-reload timestamp (not a permanent
+    // flag) so a reload *loop* is prevented while later redeploys in the same
+    // session can still self-heal.
+    if (isChunkError) {
+      const last = Number(sessionStorage.getItem('chunk-reloaded-at') || 0)
+      if (Date.now() - last > 10_000) {
+        sessionStorage.setItem('chunk-reloaded-at', String(Date.now()))
+        window.location.reload()
+        return
+      }
     }
     // Forward to monitoring (Sentry / Vercel) here when wired up.
     if (import.meta.env.DEV) console.error('ErrorBoundary caught:', error)
