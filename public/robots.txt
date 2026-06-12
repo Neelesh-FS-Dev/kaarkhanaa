@@ -1,0 +1,8 @@
+# Kaarkhanaa — robots.txt
+User-agent: *
+Allow: /
+
+# No private or admin areas — this is a static marketing site.
+Disallow:
+
+Sitemap: https://kaarkhanaa.com/sitemap.xml
