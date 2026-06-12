@@ -40,7 +40,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="flex h-11 w-11 items-center justify-center rounded-full border border-ivory/15 text-ivory/70 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-ivory/40 hover:text-ivory"
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-ivory/15 text-ivory/70 transition-all duration-500 ease-luxe hover:border-ivory/40 hover:text-ivory"
                 >
                   <Icon width={18} height={18} />
                 </a>

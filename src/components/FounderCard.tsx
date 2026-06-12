@@ -19,7 +19,7 @@ export function FounderCard() {
           id={founder.portrait}
           alt={`${founder.name}, ${founder.role}`}
           width={900}
-          aspect="aspect-[4/5]"
+          aspect="aspect-4/5"
           className="rounded-sm"
           sizes="(max-width: 1024px) 100vw, 45vw"
         />

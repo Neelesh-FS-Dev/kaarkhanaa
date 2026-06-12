@@ -172,7 +172,7 @@ export default function Contact() {
             initial="hidden"
             whileInView="visible"
             viewport={viewportOnce}
-            className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-beige md:aspect-[21/9]"
+            className="relative aspect-video w-full overflow-hidden rounded-2xl border border-beige md:aspect-21/9"
           >
             {/* Static map placeholder — drop in a Google Maps embed when ready */}
             <div

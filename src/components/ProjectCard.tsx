@@ -20,7 +20,7 @@ export function ProjectCard({ project, tall = false, className }: ProjectCardPro
         <div
           className={cn(
             'relative overflow-hidden bg-cream',
-            tall ? 'aspect-[3/4]' : 'aspect-[4/3]',
+            tall ? 'aspect-3/4' : 'aspect-4/3',
           )}
           style={{
             backgroundImage: `url(${blurImg(project.coverImage)})`,
@@ -33,13 +33,13 @@ export function ProjectCard({ project, tall = false, className }: ProjectCardPro
             alt={project.title}
             loading="lazy"
             decoding="async"
-            className="h-full w-full object-cover transition-transform duration-[1.1s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
+            className="h-full w-full object-cover transition-transform duration-[1.1s] ease-luxe group-hover:scale-[1.06]"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-ink/45 via-transparent to-transparent opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
+          <div className="absolute inset-0 bg-linear-to-t from-ink/45 via-transparent to-transparent opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
           <span className="absolute left-4 top-4 rounded-full bg-ivory/90 px-3.5 py-1.5 text-[0.7rem] font-medium uppercase tracking-[0.12em] text-charcoal backdrop-blur">
             {project.category}
           </span>
-          <span className="absolute bottom-4 right-4 flex h-11 w-11 translate-y-2 items-center justify-center rounded-full bg-ivory text-ink opacity-0 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0 group-hover:opacity-100">
+          <span className="absolute bottom-4 right-4 flex h-11 w-11 translate-y-2 items-center justify-center rounded-full bg-ivory text-ink opacity-0 transition-all duration-500 ease-luxe group-hover:translate-y-0 group-hover:opacity-100">
             <ArrowUpRight className="h-5 w-5" strokeWidth={1.5} />
           </span>
         </div>

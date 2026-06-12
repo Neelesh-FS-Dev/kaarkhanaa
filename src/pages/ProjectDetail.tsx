@@ -68,7 +68,7 @@ export default function ProjectDetail() {
             alt={project.title}
             className="h-full w-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/25 to-ink/30" />
+          <div className="absolute inset-0 bg-linear-to-t from-ink/85 via-ink/25 to-ink/30" />
         </motion.div>
 
         <div className="container-x relative w-full pb-16 pt-36 md:pb-20">
@@ -296,7 +296,7 @@ function BeforeAfter({
   const [pos, setPos] = useState(50)
   return (
     <div>
-      <div className="relative aspect-[16/9] w-full select-none overflow-hidden rounded-sm">
+      <div className="relative aspect-video w-full select-none overflow-hidden rounded-sm">
         <img
           src={img(after, 1600)}
           alt={`${label} — after`}

@@ -113,7 +113,7 @@ export default function Services() {
                     id={service.image}
                     alt={service.title}
                     width={1000}
-                    aspect="aspect-[4/3]"
+                    aspect="aspect-4/3"
                     className="rounded-sm"
                     sizes="(max-width: 1024px) 100vw, 50vw"
                   />
@@ -222,7 +222,7 @@ export default function Services() {
                 whileInView="visible"
                 viewport={viewportOnce}
                 transition={{ delay: i * 0.08 }}
-                className="rounded-2xl border border-ivory/12 bg-ivory/[0.03] p-7"
+                className="rounded-2xl border border-ivory/12 bg-ivory/3 p-7"
               >
                 <span className="font-serif text-sm text-sand">0{i + 1}</span>
                 <h3 className="mt-3 font-serif text-xl text-ivory">{s.step}</h3>

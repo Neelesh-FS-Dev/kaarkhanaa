@@ -38,7 +38,7 @@ export function Navbar() {
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.8, ease: easeLuxe }}
         className={cn(
-          'fixed inset-x-0 top-0 z-50 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]',
+          'fixed inset-x-0 top-0 z-50 transition-all duration-500 ease-luxe',
           solid
             ? 'bg-ivory/85 py-4 shadow-[0_1px_0_rgba(28,25,23,0.06)] backdrop-blur-md'
             : 'bg-transparent py-6',
@@ -85,7 +85,7 @@ export function Navbar() {
                     </span>
                     <span
                       className={cn(
-                        'absolute -bottom-1.5 left-0 h-px w-full origin-left transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]',
+                        'absolute -bottom-1.5 left-0 h-px w-full origin-left transition-transform duration-500 ease-luxe',
                         overHero ? 'bg-ivory' : 'bg-bronze',
                         isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100',
                       )}
@@ -125,7 +125,7 @@ export function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.4, ease: easeLuxe }}
-            className="fixed inset-0 z-[60] flex flex-col bg-ink text-ivory lg:hidden"
+            className="fixed inset-0 z-60 flex flex-col bg-ink text-ivory lg:hidden"
           >
             <div className="container-x flex items-center justify-between py-6">
               <span className="font-serif text-xl">Kaarkhanaa</span>

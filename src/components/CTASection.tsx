@@ -28,7 +28,7 @@ export function CTASection({
           imgClassName="opacity-30"
           sizes="100vw"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/85 to-ink/40" />
+        <div className="absolute inset-0 bg-linear-to-r from-ink via-ink/85 to-ink/40" />
       </div>
 
       <motion.div

@@ -6,7 +6,7 @@ import { cn } from '../../utils/cn'
 type Variant = 'solid' | 'outline' | 'ghost' | 'light'
 
 const base =
-  'group inline-flex items-center justify-center gap-2 font-sans text-sm font-medium tracking-wide transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] px-7 py-3.5 rounded-full disabled:opacity-50 disabled:pointer-events-none'
+  'group inline-flex items-center justify-center gap-2 font-sans text-sm font-medium tracking-wide transition-all duration-500 ease-luxe px-7 py-3.5 rounded-full disabled:opacity-50 disabled:pointer-events-none'
 
 const variants: Record<Variant, string> = {
   solid: 'bg-ink text-ivory hover:bg-charcoal',
@@ -56,7 +56,7 @@ export function Button({
       {children}
       {withArrow && (
         <ArrowUpRight
-          className="h-4 w-4 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+          className="h-4 w-4 transition-transform duration-500 ease-luxe group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
           strokeWidth={1.75}
         />
       )}

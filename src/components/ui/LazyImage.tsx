@@ -52,7 +52,7 @@ export function LazyImage({
         fetchpriority={priority ? 'high' : 'auto'}
         onLoad={() => setLoaded(true)}
         className={cn(
-          'h-full w-full object-cover transition-opacity duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]',
+          'h-full w-full object-cover transition-opacity duration-700 ease-luxe',
           loaded ? 'opacity-100' : 'opacity-0',
           imgClassName,
         )}

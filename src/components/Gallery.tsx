@@ -57,12 +57,12 @@ export function Gallery({ images }: { images: GalleryImage[] }) {
                 id={image.src}
                 alt={image.alt}
                 width={800}
-                aspect={i % 3 === 0 ? 'aspect-[4/5]' : 'aspect-[4/3]'}
-                imgClassName="transition-transform duration-[1.1s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]"
+                aspect={i % 3 === 0 ? 'aspect-4/5' : 'aspect-4/3'}
+                imgClassName="transition-transform duration-[1.1s] ease-luxe group-hover:scale-[1.05]"
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
               />
               {image.caption && (
-                <span className="absolute bottom-0 left-0 right-0 translate-y-2 bg-gradient-to-t from-ink/60 to-transparent p-4 text-left text-sm text-ivory opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+                <span className="absolute bottom-0 left-0 right-0 translate-y-2 bg-linear-to-t from-ink/60 to-transparent p-4 text-left text-sm text-ivory opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
                   {image.caption}
                 </span>
               )}

@@ -59,7 +59,7 @@ export default function Projects() {
       {/* Filter + Grid */}
       <section className="bg-ivory pb-24 md:pb-32">
         <div className="container-x">
-          <div className="sticky top-[72px] z-30 -mx-6 mb-12 border-y border-beige bg-ivory/90 px-6 py-4 backdrop-blur-md md:top-[80px] md:mx-0 md:rounded-full md:border md:px-6">
+          <div className="sticky top-18 z-30 -mx-6 mb-12 border-y border-beige bg-ivory/90 px-6 py-4 backdrop-blur-md md:top-20 md:mx-0 md:rounded-full md:border md:px-6">
             <FilterBar active={filter} onChange={setFilter} counts={counts} />
           </div>
 

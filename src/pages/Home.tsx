@@ -34,7 +34,7 @@ export default function Home() {
   return (
     <>
       {/* ---------------------------------------------------------------- Hero */}
-      <section className="relative flex min-h-[100svh] items-end overflow-hidden bg-ink">
+      <section className="relative flex min-h-svh items-end overflow-hidden bg-ink">
         <motion.div
           initial={{ scale: 1.12, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
@@ -48,7 +48,7 @@ export default function Home() {
             // @ts-expect-error fetchpriority is a valid attribute
             fetchpriority="high"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/30 to-ink/40" />
+          <div className="absolute inset-0 bg-linear-to-t from-ink/85 via-ink/30 to-ink/40" />
         </motion.div>
 
         <div className="container-x relative w-full pb-20 pt-36 md:pb-28">
