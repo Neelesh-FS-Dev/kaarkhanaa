@@ -1,6 +1,6 @@
 import { Suspense } from 'react'
 import { Outlet } from 'react-router-dom'
-import { AnimatePresence, m } from 'framer-motion'
+import { m } from 'framer-motion'
 import { useLocation } from 'react-router-dom'
 import { Navbar } from '../components/Navbar'
 import { Footer } from '../components/Footer'
@@ -32,19 +32,24 @@ export function RootLayout() {
       </a>
       <Navbar />
       <main id="main" className="flex-1">
-        <Suspense fallback={<PageFallback />}>
-          <AnimatePresence mode="wait">
-            <m.div
-              key={location.pathname}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.5, ease: easeLuxe }}
-            >
-              <Outlet />
-            </m.div>
-          </AnimatePresence>
-        </Suspense>
+        {/* Enter-only page transition, intentionally NOT wrapped in
+            AnimatePresence/`mode="wait"`. That pattern relies on an
+            onExitComplete callback that does not fire reliably when the incoming
+            lazy route suspends, which left the page permanently stuck at
+            opacity:0 (blank content under the navbar). Keying the m.div on the
+            pathname remounts it per navigation so it always animates from
+            initial -> animate on its own; Suspense lives inside so only the
+            Outlet suspends while the wrapper stays visible. */}
+        <m.div
+          key={location.pathname}
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, ease: easeLuxe }}
+        >
+          <Suspense fallback={<PageFallback />}>
+            <Outlet />
+          </Suspense>
+        </m.div>
       </main>
       <Footer />
     </div>
