@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, m } from 'framer-motion'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { navLinks, site } from '../data/site'
 import { cn } from '../utils/cn'
@@ -27,13 +27,23 @@ export function Navbar() {
     }
   }, [open])
 
+  // Close the mobile menu on Escape.
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open])
+
   // On the home page the navbar sits over the dark hero until scrolled.
   const overHero = isHome && !scrolled
   const solid = scrolled || !isHome
 
   return (
     <>
-      <motion.header
+      <m.header
         initial={{ y: -24, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.8, ease: easeLuxe }}
@@ -111,16 +121,22 @@ export function Navbar() {
               overHero ? 'text-ivory' : 'text-ink',
             )}
             aria-label="Open menu"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
           >
             <Menu strokeWidth={1.5} className="h-7 w-7" />
           </button>
         </nav>
-      </motion.header>
+      </m.header>
 
       {/* Mobile menu */}
       <AnimatePresence>
         {open && (
-          <motion.div
+          <m.div
+            id="mobile-menu"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site menu"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -139,14 +155,14 @@ export function Navbar() {
               </button>
             </div>
 
-            <motion.nav
+            <m.nav
               initial="hidden"
               animate="visible"
               variants={{ visible: { transition: { staggerChildren: 0.07, delayChildren: 0.1 } } }}
               className="container-x flex flex-1 flex-col justify-center gap-2"
             >
               {navLinks.map((l) => (
-                <motion.div
+                <m.div
                   key={l.to}
                   variants={{
                     hidden: { opacity: 0, y: 20 },
@@ -166,9 +182,9 @@ export function Navbar() {
                   >
                     {l.label}
                   </NavLink>
-                </motion.div>
+                </m.div>
               ))}
-            </motion.nav>
+            </m.nav>
 
             <div className="container-x border-t border-ivory/15 py-8">
               <Link
@@ -183,7 +199,7 @@ export function Navbar() {
                 {site.phone} · {site.email}
               </p>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </>

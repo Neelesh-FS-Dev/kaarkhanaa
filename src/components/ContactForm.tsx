@@ -1,5 +1,5 @@
-import { useState, type FormEvent } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { cloneElement, useState, type FormEvent } from 'react'
+import { m, AnimatePresence } from 'framer-motion'
 import { Check, Loader2 } from 'lucide-react'
 import { services } from '../data/services'
 import { cn } from '../utils/cn'
@@ -74,7 +74,7 @@ export function ContactForm() {
     <div className="relative">
       <AnimatePresence mode="wait">
         {status === 'success' ? (
-          <motion.div
+          <m.div
             key="success"
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -97,9 +97,9 @@ export function ContactForm() {
             >
               Send another enquiry
             </button>
-          </motion.div>
+          </m.div>
         ) : (
-          <motion.form
+          <m.form
             key="form"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -108,41 +108,47 @@ export function ContactForm() {
             noValidate
             className="grid gap-8 sm:grid-cols-2"
           >
-            <Field label="Full name" error={errors.name}>
+            <Field id="cf-name" label="Full name" error={errors.name}>
               <input
                 className={fieldClass}
                 placeholder="Your name"
+                autoComplete="name"
                 value={form.name}
                 onChange={(e) => update('name', e.target.value)}
               />
             </Field>
-            <Field label="Email address" error={errors.email}>
+            <Field id="cf-email" label="Email address" error={errors.email}>
               <input
                 type="email"
                 className={fieldClass}
                 placeholder="you@email.com"
+                autoComplete="email"
+                inputMode="email"
                 value={form.email}
                 onChange={(e) => update('email', e.target.value)}
               />
             </Field>
-            <Field label="Phone" error={errors.phone}>
+            <Field id="cf-phone" label="Phone" error={errors.phone}>
               <input
                 type="tel"
                 className={fieldClass}
                 placeholder="+91 ..."
+                autoComplete="tel"
+                inputMode="tel"
                 value={form.phone}
                 onChange={(e) => update('phone', e.target.value)}
               />
             </Field>
-            <Field label="Project location">
+            <Field id="cf-location" label="Project location">
               <input
                 className={fieldClass}
                 placeholder="City / area"
+                autoComplete="address-level2"
                 value={form.location}
                 onChange={(e) => update('location', e.target.value)}
               />
             </Field>
-            <Field label="Service of interest">
+            <Field id="cf-service" label="Service of interest">
               <select
                 className={cn(fieldClass, 'appearance-none')}
                 value={form.service}
@@ -156,7 +162,7 @@ export function ContactForm() {
                 ))}
               </select>
             </Field>
-            <Field label="Approx. budget">
+            <Field id="cf-budget" label="Approx. budget">
               <select
                 className={cn(fieldClass, 'appearance-none')}
                 value={form.budget}
@@ -170,7 +176,7 @@ export function ContactForm() {
                 ))}
               </select>
             </Field>
-            <Field label="Tell us about your project" error={errors.message} className="sm:col-span-2">
+            <Field id="cf-message" label="Tell us about your project" error={errors.message} className="sm:col-span-2">
               <textarea
                 rows={4}
                 className={cn(fieldClass, 'resize-none')}
@@ -199,7 +205,7 @@ export function ContactForm() {
                 We respect your privacy. Your details are only used to respond to your enquiry.
               </p>
             </div>
-          </motion.form>
+          </m.form>
         )}
       </AnimatePresence>
     </div>
@@ -207,21 +213,36 @@ export function ContactForm() {
 }
 
 function Field({
+  id,
   label,
   error,
   children,
   className,
 }: {
+  id: string
   label: string
   error?: string
-  children: React.ReactNode
+  children: React.ReactElement
   className?: string
 }) {
+  const errorId = error ? `${id}-error` : undefined
+  // Wire the control to its label and error for screen readers.
+  const control = cloneElement(children, {
+    id,
+    'aria-invalid': error ? true : undefined,
+    'aria-describedby': errorId,
+  } as Record<string, unknown>)
   return (
-    <label className={cn('block', className)}>
-      <span className={labelClass}>{label}</span>
-      <div className="mt-1">{children}</div>
-      {error && <span className="mt-1.5 block text-xs text-bronze-dark">{error}</span>}
-    </label>
+    <div className={cn('block', className)}>
+      <label htmlFor={id} className={labelClass}>
+        {label}
+      </label>
+      <div className="mt-1">{control}</div>
+      {error && (
+        <span id={errorId} role="alert" className="mt-1.5 block text-xs text-bronze-dark">
+          {error}
+        </span>
+      )}
+    </div>
   )
 }

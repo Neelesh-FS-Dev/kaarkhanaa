@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { site } from '../data/site'
 import { staggerContainer, staggerItem, viewportOnce } from '../utils/motion'
 import { cn } from '../utils/cn'
@@ -11,7 +11,7 @@ export function StatsSection({
   className?: string
 }) {
   return (
-    <motion.div
+    <m.div
       variants={staggerContainer(0.12)}
       initial="hidden"
       whileInView="visible"
@@ -22,7 +22,7 @@ export function StatsSection({
       )}
     >
       {site.stats.map((stat) => (
-        <motion.div
+        <m.div
           key={stat.label}
           variants={staggerItem}
           className="text-center md:text-left"
@@ -53,8 +53,8 @@ export function StatsSection({
               {stat.sublabel}
             </p>
           )}
-        </motion.div>
+        </m.div>
       ))}
-    </motion.div>
+    </m.div>
   )
 }

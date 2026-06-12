@@ -10,6 +10,8 @@ interface SEOOptions {
   type?: 'website' | 'article'
   /** Optional JSON-LD structured data object injected for this page */
   jsonLd?: Record<string, unknown>
+  /** Set true for pages that should not be indexed (e.g. 404). */
+  noindex?: boolean
 }
 
 function setMeta(selector: string, attr: 'name' | 'property', key: string, content: string) {
@@ -33,7 +35,11 @@ export function useSEO({
   path = '/',
   type = 'website',
   jsonLd,
+  noindex = false,
 }: SEOOptions) {
+  // Serialize so a fresh object literal each render doesn't re-run the effect.
+  const jsonLdStr = jsonLd ? JSON.stringify(jsonLd) : ''
+
   useEffect(() => {
     const fullTitle = title
       ? `${title} — ${site.name}`
@@ -43,6 +49,7 @@ export function useSEO({
     document.title = fullTitle
 
     setMeta('meta[name="description"]', 'name', 'description', description)
+    setMeta('meta[name="robots"]', 'name', 'robots', noindex ? 'noindex,follow' : 'index,follow')
     setMeta('meta[property="og:title"]', 'property', 'og:title', fullTitle)
     setMeta('meta[property="og:description"]', 'property', 'og:description', description)
     setMeta('meta[property="og:image"]', 'property', 'og:image', image)
@@ -63,16 +70,16 @@ export function useSEO({
 
     // Per-page JSON-LD
     let script: HTMLScriptElement | null = null
-    if (jsonLd) {
+    if (jsonLdStr) {
       script = document.createElement('script')
       script.type = 'application/ld+json'
       script.setAttribute('data-page-ld', 'true')
-      script.textContent = JSON.stringify(jsonLd)
+      script.textContent = jsonLdStr
       document.head.appendChild(script)
     }
 
     return () => {
       if (script && script.parentNode) script.parentNode.removeChild(script)
     }
-  }, [title, description, image, path, type, jsonLd])
+  }, [title, description, image, path, type, jsonLdStr, noindex])
 }

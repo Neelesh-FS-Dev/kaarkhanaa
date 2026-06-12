@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { ArrowDown } from 'lucide-react'
 import {
   Button,
@@ -35,7 +35,7 @@ export default function Home() {
     <>
       {/* ---------------------------------------------------------------- Hero */}
       <section className="relative flex min-h-svh items-end overflow-hidden bg-ink">
-        <motion.div
+        <m.div
           initial={{ scale: 1.12, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 1.6, ease: easeLuxe }}
@@ -43,40 +43,42 @@ export default function Home() {
         >
           <img
             src={img(HERO_IMAGE, 2000)}
+            srcSet={`${img(HERO_IMAGE, 768)} 768w, ${img(HERO_IMAGE, 1280)} 1280w, ${img(HERO_IMAGE, 2000)} 2000w`}
+            sizes="100vw"
             alt="A thoughtfully designed living space by Kaarkhanaa"
             className="h-full w-full object-cover"
-            // @ts-expect-error fetchpriority is a valid attribute
-            fetchpriority="high"
+            decoding="async"
+            fetchPriority="high"
           />
           <div className="absolute inset-0 bg-linear-to-t from-ink/85 via-ink/30 to-ink/40" />
-        </motion.div>
+        </m.div>
 
         <div className="container-x relative w-full pb-20 pt-36 md:pb-28">
-          <motion.div
+          <m.div
             initial="hidden"
             animate="visible"
             variants={staggerContainer(0.14, 0.3)}
             className="max-w-4xl"
           >
-            <motion.p variants={staggerItem} className="eyebrow text-sand">
+            <m.p variants={staggerItem} className="eyebrow text-sand">
               Interior Design Studio · Est. 2014 · Gurgaon
-            </motion.p>
-            <motion.h1
+            </m.p>
+            <m.h1
               variants={staggerItem}
               className="mt-6 font-serif text-[2.6rem] leading-[1.05] text-ivory sm:text-6xl lg:text-7xl xl:text-[5.25rem]"
             >
               Thoughtfully Designed
               <br />
               <span className="italic text-sand">Homes &amp; Offices</span>
-            </motion.h1>
-            <motion.p
+            </m.h1>
+            <m.p
               variants={staggerItem}
               className="mt-8 max-w-xl text-lg leading-relaxed text-ivory/75"
             >
               Kaarkhanaa is a founder-led studio by Aditi Jain, crafting elegant,
               functional spaces where beauty and everyday life live in harmony.
-            </motion.p>
-            <motion.div
+            </m.p>
+            <m.div
               variants={staggerItem}
               className="mt-10 flex flex-wrap items-center gap-4"
             >
@@ -90,30 +92,30 @@ export default function Home() {
               >
                 Book Consultation
               </Button>
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
         </div>
 
-        <motion.div
+        <m.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.4, duration: 1 }}
           className="absolute bottom-8 right-6 hidden items-center gap-3 text-ivory/60 md:flex lg:right-20"
         >
           <span className="text-xs uppercase tracking-[0.2em]">Scroll</span>
-          <motion.span
+          <m.span
             animate={{ y: [0, 6, 0] }}
             transition={{ repeat: Infinity, duration: 1.8, ease: 'easeInOut' }}
           >
             <ArrowDown className="h-4 w-4" strokeWidth={1.5} />
-          </motion.span>
-        </motion.div>
+          </m.span>
+        </m.div>
       </section>
 
       {/* ---------------------------------------------------------------- Intro + Stats */}
       <section className="bg-ivory py-20 md:py-28">
         <div className="container-x">
-          <motion.div
+          <m.div
             variants={fadeUp}
             initial="hidden"
             whileInView="visible"
@@ -126,7 +128,7 @@ export default function Home() {
               considered in every detail — composed around the people who live and
               work within them.
             </p>
-          </motion.div>
+          </m.div>
 
           <StatsSection className="mt-16 border-t border-beige pt-16 md:mt-20 md:pt-20" />
         </div>
@@ -146,7 +148,7 @@ export default function Home() {
             </Button>
           </div>
 
-          <motion.div
+          <m.div
             variants={staggerContainer(0.1)}
             initial="hidden"
             whileInView="visible"
@@ -156,7 +158,7 @@ export default function Home() {
             {featured.map((project) => (
               <ProjectCard key={project.id} project={project} />
             ))}
-          </motion.div>
+          </m.div>
         </div>
       </section>
 
@@ -177,7 +179,7 @@ export default function Home() {
             dark
             className="max-w-2xl"
           />
-          <motion.div
+          <m.div
             variants={staggerContainer(0.09)}
             initial="hidden"
             whileInView="visible"
@@ -187,7 +189,7 @@ export default function Home() {
             {services.map((service, i) => (
               <ServiceCardDark key={service.id} service={service} index={i} />
             ))}
-          </motion.div>
+          </m.div>
           <div className="mt-14">
             <Button
               to="/services"
@@ -211,7 +213,7 @@ export default function Home() {
             align="center"
             className="mx-auto"
           />
-          <motion.div
+          <m.div
             variants={staggerContainer(0.1)}
             initial="hidden"
             whileInView="visible"
@@ -221,7 +223,7 @@ export default function Home() {
             {testimonials.slice(0, 3).map((t) => (
               <TestimonialCard key={t.id} testimonial={t} />
             ))}
-          </motion.div>
+          </m.div>
           <p className="mt-10 text-center text-sm text-graphite">
             Serving discerning clients across {site.regions.join(', ')}.
           </p>
@@ -240,12 +242,12 @@ export default function Home() {
  */
 function ServiceCardDark({ service, index }: { service: import('../types').Service; index: number }) {
   return (
-    <motion.div variants={staggerItem} className="border-t border-ivory/15 pt-7">
+    <m.div variants={staggerItem} className="border-t border-ivory/15 pt-7">
       <span className="font-serif text-sm text-sand">
         {String(index + 1).padStart(2, '0')}
       </span>
       <h3 className="mt-4 font-serif text-2xl text-ivory">{service.title}</h3>
       <p className="mt-3 text-sm leading-relaxed text-ivory/65">{service.tagline}</p>
-    </motion.div>
+    </m.div>
   )
 }

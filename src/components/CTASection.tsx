@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { LazyImage } from './ui/LazyImage'
 import { Button } from './ui/Button'
 import { fadeUp, viewportOnce } from '../utils/motion'
@@ -31,7 +31,7 @@ export function CTASection({
         <div className="absolute inset-0 bg-linear-to-r from-ink via-ink/85 to-ink/40" />
       </div>
 
-      <motion.div
+      <m.div
         variants={fadeUp}
         initial="hidden"
         whileInView="visible"
@@ -53,7 +53,7 @@ export function CTASection({
             Chat on WhatsApp
           </Button>
         </div>
-      </motion.div>
+      </m.div>
     </section>
   )
 }

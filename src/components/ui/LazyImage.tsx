@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { img, blurImg } from '../../utils/images'
 import { cn } from '../../utils/cn'
 
@@ -32,6 +32,12 @@ export function LazyImage({
 }: LazyImageProps) {
   const [loaded, setLoaded] = useState(false)
 
+  // Cached images can finish loading before React attaches `onLoad`, leaving the
+  // image stuck at opacity-0 (invisible). The ref callback catches that case.
+  const imgRef = useCallback((node: HTMLImageElement | null) => {
+    if (node?.complete) setLoaded(true)
+  }, [])
+
   return (
     <div
       className={cn('relative overflow-hidden bg-cream', aspect, className)}
@@ -42,14 +48,14 @@ export function LazyImage({
       }}
     >
       <img
+        ref={imgRef}
         src={img(id, width)}
         srcSet={`${img(id, Math.round(width / 2))} ${Math.round(width / 2)}w, ${img(id, width)} ${width}w, ${img(id, width * 2)} ${width * 2}w`}
         sizes={sizes}
         alt={alt}
         loading={priority ? 'eager' : 'lazy'}
         decoding="async"
-        // @ts-expect-error fetchpriority is a valid DOM attribute
-        fetchpriority={priority ? 'high' : 'auto'}
+        fetchPriority={priority ? 'high' : 'auto'}
         onLoad={() => setLoaded(true)}
         className={cn(
           'h-full w-full object-cover transition-opacity duration-700 ease-luxe',

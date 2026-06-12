@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { Quote } from 'lucide-react'
 import type { Testimonial } from '../types'
 import { img } from '../utils/images'
@@ -14,7 +14,7 @@ export function TestimonialCard({
   className?: string
 }) {
   return (
-    <motion.figure
+    <m.figure
       variants={staggerItem}
       className={cn(
         'flex h-full flex-col justify-between rounded-2xl border border-beige/70 bg-ivory p-8 transition-shadow duration-500 hover:shadow-[0_24px_60px_-30px_rgba(28,25,23,0.25)] md:p-10',
@@ -44,6 +44,6 @@ export function TestimonialCard({
         </div>
         <Stars rating={testimonial.rating} className="text-bronze" />
       </figcaption>
-    </motion.figure>
+    </m.figure>
   )
 }

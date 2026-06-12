@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { ArrowLeft, ArrowUpRight, Check, MapPin } from 'lucide-react'
 import {
   CTASection,
@@ -57,7 +57,7 @@ export default function ProjectDetail() {
     <>
       {/* Hero */}
       <section className="relative flex min-h-[78vh] items-end overflow-hidden bg-ink">
-        <motion.div
+        <m.div
           initial={{ scale: 1.1 }}
           animate={{ scale: 1 }}
           transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
@@ -65,14 +65,18 @@ export default function ProjectDetail() {
         >
           <img
             src={img(project.coverImage, 2000)}
+            srcSet={`${img(project.coverImage, 768)} 768w, ${img(project.coverImage, 1280)} 1280w, ${img(project.coverImage, 2000)} 2000w`}
+            sizes="100vw"
             alt={project.title}
             className="h-full w-full object-cover"
+            decoding="async"
+            fetchPriority="high"
           />
           <div className="absolute inset-0 bg-linear-to-t from-ink/85 via-ink/25 to-ink/30" />
-        </motion.div>
+        </m.div>
 
         <div className="container-x relative w-full pb-16 pt-36 md:pb-20">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
@@ -94,14 +98,14 @@ export default function ProjectDetail() {
               <MapPin className="h-4 w-4" strokeWidth={1.5} />
               {project.location} · {project.area} · {project.year}
             </p>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 
       {/* Overview + facts */}
       <section className="bg-ivory py-20 md:py-28">
         <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <motion.div
+          <m.div
             variants={fadeUp}
             initial="hidden"
             whileInView="visible"
@@ -115,9 +119,9 @@ export default function ProjectDetail() {
             <p className="mt-7 text-base leading-relaxed text-graphite md:text-lg">
               {project.description}
             </p>
-          </motion.div>
+          </m.div>
 
-          <motion.dl
+          <m.dl
             variants={staggerContainer(0.08)}
             initial="hidden"
             whileInView="visible"
@@ -125,23 +129,23 @@ export default function ProjectDetail() {
             className="lg:col-span-5 lg:pl-8"
           >
             {facts.map((f) => (
-              <motion.div
+              <m.div
                 key={f.label}
                 variants={staggerItem}
                 className="flex justify-between gap-6 border-t border-beige py-4"
               >
                 <dt className="text-sm uppercase tracking-[0.12em] text-ash">{f.label}</dt>
                 <dd className="text-right font-medium text-charcoal">{f.value}</dd>
-              </motion.div>
+              </m.div>
             ))}
-          </motion.dl>
+          </m.dl>
         </div>
       </section>
 
       {/* Goals / Challenge / Solution */}
       <section className="bg-cream/50 py-20 md:py-28">
         <div className="container-x grid gap-14 lg:grid-cols-12 lg:gap-16">
-          <motion.div
+          <m.div
             variants={fadeUp}
             initial="hidden"
             whileInView="visible"
@@ -157,28 +161,28 @@ export default function ProjectDetail() {
                 </li>
               ))}
             </ul>
-          </motion.div>
+          </m.div>
 
-          <motion.div
+          <m.div
             variants={staggerContainer(0.12)}
             initial="hidden"
             whileInView="visible"
             viewport={viewportOnce}
             className="space-y-10 lg:col-span-8"
           >
-            <motion.div variants={staggerItem}>
+            <m.div variants={staggerItem}>
               <h3 className="font-serif text-2xl text-ink">The Challenge</h3>
               <p className="mt-4 text-base leading-relaxed text-graphite md:text-lg">
                 {project.challenge}
               </p>
-            </motion.div>
-            <motion.div variants={staggerItem}>
+            </m.div>
+            <m.div variants={staggerItem}>
               <h3 className="font-serif text-2xl text-ink">Our Solution</h3>
               <p className="mt-4 text-base leading-relaxed text-graphite md:text-lg">
                 {project.solution}
               </p>
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
         </div>
       </section>
 
@@ -214,26 +218,26 @@ export default function ProjectDetail() {
       <section className="bg-ivory py-20 md:py-28">
         <div className="container-x">
           <SectionHeading eyebrow="Materials & Finishes" title="The material palette" className="mb-12" />
-          <motion.div
+          <m.div
             variants={staggerContainer(0.06)}
             initial="hidden"
             whileInView="visible"
             viewport={viewportOnce}
             className="flex flex-wrap gap-3"
           >
-            {project.materials.map((m) => (
-              <motion.span
-                key={m}
+            {project.materials.map((material) => (
+              <m.span
+                key={material}
                 variants={staggerItem}
                 className="rounded-full border border-beige bg-cream/60 px-5 py-2.5 text-sm text-charcoal"
               >
-                {m}
-              </motion.span>
+                {material}
+              </m.span>
             ))}
-          </motion.div>
+          </m.div>
 
           {project.testimonial && (
-            <motion.figure
+            <m.figure
               variants={fadeUp}
               initial="hidden"
               whileInView="visible"
@@ -247,7 +251,7 @@ export default function ProjectDetail() {
                 <span className="font-medium text-ink">{project.testimonial.author}</span> ·{' '}
                 {project.testimonial.relation}
               </figcaption>
-            </motion.figure>
+            </m.figure>
           )}
         </div>
       </section>
@@ -264,7 +268,7 @@ export default function ProjectDetail() {
               View all <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} />
             </Link>
           </div>
-          <motion.div
+          <m.div
             variants={staggerContainer(0.1)}
             initial="hidden"
             whileInView="visible"
@@ -274,7 +278,7 @@ export default function ProjectDetail() {
             {related.map((p) => (
               <ProjectCard key={p.id} project={p} />
             ))}
-          </motion.div>
+          </m.div>
         </div>
       </section>
 

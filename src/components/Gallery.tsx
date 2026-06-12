@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, m } from 'framer-motion'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
 import type { GalleryImage } from '../types'
 import { img } from '../utils/images'
@@ -36,7 +36,7 @@ export function Gallery({ images }: { images: GalleryImage[] }) {
 
   return (
     <>
-      <motion.div
+      <m.div
         variants={staggerContainer(0.08)}
         initial="hidden"
         whileInView="visible"
@@ -44,7 +44,7 @@ export function Gallery({ images }: { images: GalleryImage[] }) {
         className="columns-1 gap-4 sm:columns-2 lg:columns-3 [&>*]:mb-4"
       >
         {images.map((image, i) => (
-          <motion.button
+          <m.button
             key={`${image.src}-${i}`}
             variants={staggerItem}
             type="button"
@@ -67,13 +67,16 @@ export function Gallery({ images }: { images: GalleryImage[] }) {
                 </span>
               )}
             </div>
-          </motion.button>
+          </m.button>
         ))}
-      </motion.div>
+      </m.div>
 
       <AnimatePresence>
         {active !== null && (
-          <motion.div
+          <m.div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Image gallery"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -113,7 +116,7 @@ export function Gallery({ images }: { images: GalleryImage[] }) {
               <ChevronRight strokeWidth={1.5} className="h-7 w-7" />
             </button>
 
-            <motion.figure
+            <m.figure
               key={active}
               initial={{ opacity: 0, scale: 0.97 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -132,8 +135,8 @@ export function Gallery({ images }: { images: GalleryImage[] }) {
                   {active + 1} / {images.length}
                 </span>
               </figcaption>
-            </motion.figure>
-          </motion.div>
+            </m.figure>
+          </m.div>
         )}
       </AnimatePresence>
     </>

@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { founder } from '../data/founder'
 import { LazyImage } from './ui/LazyImage'
 import { Button } from './ui/Button'
@@ -8,7 +8,7 @@ import { fadeUp, staggerContainer, staggerItem, viewportOnce } from '../utils/mo
 export function FounderCard() {
   return (
     <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
-      <motion.div
+      <m.div
         variants={fadeUp}
         initial="hidden"
         whileInView="visible"
@@ -29,37 +29,37 @@ export function FounderCard() {
             Years of craft
           </p>
         </div>
-      </motion.div>
+      </m.div>
 
-      <motion.div
+      <m.div
         variants={staggerContainer(0.12)}
         initial="hidden"
         whileInView="visible"
         viewport={viewportOnce}
       >
-        <motion.p variants={staggerItem} className="eyebrow mb-4">
+        <m.p variants={staggerItem} className="eyebrow mb-4">
           The Founder
-        </motion.p>
-        <motion.h2 variants={staggerItem} className="text-3xl sm:text-4xl md:text-[2.75rem]">
+        </m.p>
+        <m.h2 variants={staggerItem} className="text-3xl sm:text-4xl md:text-[2.75rem]">
           {founder.name}
-        </motion.h2>
-        <motion.p variants={staggerItem} className="mt-2 text-sm font-medium uppercase tracking-[0.14em] text-bronze">
+        </m.h2>
+        <m.p variants={staggerItem} className="mt-2 text-sm font-medium uppercase tracking-[0.14em] text-bronze">
           {founder.role}
-        </motion.p>
+        </m.p>
 
-        <motion.p variants={staggerItem} className="mt-7 text-base leading-relaxed text-graphite md:text-lg">
+        <m.p variants={staggerItem} className="mt-7 text-base leading-relaxed text-graphite md:text-lg">
           {founder.bio[0]}
-        </motion.p>
-        <motion.p variants={staggerItem} className="mt-4 text-base leading-relaxed text-graphite">
+        </m.p>
+        <m.p variants={staggerItem} className="mt-4 text-base leading-relaxed text-graphite">
           {founder.bio[1]}
-        </motion.p>
+        </m.p>
 
-        <motion.div variants={staggerItem} className="mt-8">
+        <m.div variants={staggerItem} className="mt-8">
           <Button to="/about" variant="outline" withArrow>
             Read Aditi’s Story
           </Button>
-        </motion.div>
-      </motion.div>
+        </m.div>
+      </m.div>
     </div>
   )
 }

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import type { Project } from '../types'
 import { img, blurImg } from '../utils/images'
@@ -15,7 +15,7 @@ interface ProjectCardProps {
 
 export function ProjectCard({ project, tall = false, className }: ProjectCardProps) {
   return (
-    <motion.article variants={staggerItem} className={cn('group', className)}>
+    <m.article variants={staggerItem} className={cn('group', className)}>
       <Link to={`/projects/${project.slug}`} className="block">
         <div
           className={cn(
@@ -57,6 +57,6 @@ export function ProjectCard({ project, tall = false, className }: ProjectCardPro
           {project.summary}
         </p>
       </Link>
-    </motion.article>
+    </m.article>
   )
 }

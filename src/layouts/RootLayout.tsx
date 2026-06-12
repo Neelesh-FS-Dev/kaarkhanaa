@@ -1,6 +1,6 @@
 import { Suspense } from 'react'
 import { Outlet } from 'react-router-dom'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, m } from 'framer-motion'
 import { useLocation } from 'react-router-dom'
 import { Navbar } from '../components/Navbar'
 import { Footer } from '../components/Footer'
@@ -24,11 +24,17 @@ export function RootLayout() {
 
   return (
     <div className="flex min-h-screen flex-col bg-ivory">
+      <a
+        href="#main"
+        className="sr-only z-[100] rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-ivory focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+      >
+        Skip to content
+      </a>
       <Navbar />
-      <main className="flex-1">
+      <main id="main" className="flex-1">
         <Suspense fallback={<PageFallback />}>
           <AnimatePresence mode="wait">
-            <motion.div
+            <m.div
               key={location.pathname}
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
@@ -36,7 +42,7 @@ export function RootLayout() {
               transition={{ duration: 0.5, ease: easeLuxe }}
             >
               <Outlet />
-            </motion.div>
+            </m.div>
           </AnimatePresence>
         </Suspense>
       </main>

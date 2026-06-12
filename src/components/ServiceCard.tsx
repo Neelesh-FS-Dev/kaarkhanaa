@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import {
   ArrowUpRight,
   Armchair,
@@ -35,7 +35,7 @@ export function ServiceCard({
   const Icon = iconMap[service.icon] ?? Home
 
   return (
-    <motion.div
+    <m.div
       variants={staggerItem}
       className={cn(
         'group relative flex h-full flex-col border-t border-charcoal/15 pt-8',
@@ -69,6 +69,6 @@ export function ServiceCard({
           strokeWidth={1.75}
         />
       </Link>
-    </motion.div>
+    </m.div>
   )
 }

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { fadeUp, viewportOnce } from '../../utils/motion'
 
 interface RevealProps {
@@ -11,7 +11,7 @@ interface RevealProps {
 
 /** Fade-up on scroll into view. The default building block for page reveals. */
 export function Reveal({ children, className, delay = 0, as = 'div' }: RevealProps) {
-  const MotionTag = motion[as]
+  const MotionTag = m[as]
   return (
     <MotionTag
       className={className}

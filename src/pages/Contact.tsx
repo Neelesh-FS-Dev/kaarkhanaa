@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
 import { ContactForm } from '../components'
 import {
@@ -36,29 +36,29 @@ export default function Contact() {
       {/* Header */}
       <section className="bg-ivory pt-36 pb-12 md:pt-44 md:pb-16">
         <div className="container-x">
-          <motion.div
+          <m.div
             variants={staggerContainer(0.12)}
             initial="hidden"
             animate="visible"
             className="max-w-3xl"
           >
-            <motion.p variants={staggerItem} className="eyebrow mb-5">
+            <m.p variants={staggerItem} className="eyebrow mb-5">
               Get in Touch
-            </motion.p>
-            <motion.h1
+            </m.p>
+            <m.h1
               variants={staggerItem}
               className="font-serif text-4xl leading-[1.1] sm:text-5xl md:text-6xl"
             >
               Let’s design something
               <br />
               <span className="italic text-bronze">worth coming home to</span>
-            </motion.h1>
-            <motion.p variants={staggerItem} className="mt-7 text-lg leading-relaxed text-graphite">
+            </m.h1>
+            <m.p variants={staggerItem} className="mt-7 text-lg leading-relaxed text-graphite">
               Whether you’re planning a new home, reimagining an office, or simply
               exploring ideas, we’d love to hear from you. Fill in the form below or reach
               us directly.
-            </motion.p>
-          </motion.div>
+            </m.p>
+          </m.div>
         </div>
       </section>
 
@@ -66,7 +66,7 @@ export default function Contact() {
       <section className="bg-ivory pb-24 md:pb-32">
         <div className="container-x grid gap-14 lg:grid-cols-12 lg:gap-16">
           {/* Form */}
-          <motion.div
+          <m.div
             variants={fadeUp}
             initial="hidden"
             whileInView="visible"
@@ -80,17 +80,17 @@ export default function Contact() {
             <div className="mt-10">
               <ContactForm />
             </div>
-          </motion.div>
+          </m.div>
 
           {/* Info */}
-          <motion.aside
+          <m.aside
             variants={staggerContainer(0.1)}
             initial="hidden"
             whileInView="visible"
             viewport={viewportOnce}
             className="lg:col-span-5"
           >
-            <motion.div variants={staggerItem} className="rounded-2xl border border-beige bg-cream/50 p-8">
+            <m.div variants={staggerItem} className="rounded-2xl border border-beige bg-cream/50 p-8">
               <h3 className="font-serif text-xl text-ink">Studio details</h3>
               <ul className="mt-6 space-y-5 text-sm">
                 <li className="flex gap-4">
@@ -149,9 +149,9 @@ export default function Contact() {
                   ))}
                 </div>
               </div>
-            </motion.div>
+            </m.div>
 
-            <motion.div variants={staggerItem} className="mt-6 rounded-2xl bg-ink p-8 text-ivory">
+            <m.div variants={staggerItem} className="mt-6 rounded-2xl bg-ink p-8 text-ivory">
               <p className="eyebrow text-sand">Serving</p>
               <p className="mt-3 font-serif text-xl">
                 {site.regions.join(' · ')}
@@ -159,15 +159,15 @@ export default function Contact() {
               <p className="mt-3 text-sm text-ivory/65">
                 Projects undertaken across these regions, coordinated from our Gurgaon studio.
               </p>
-            </motion.div>
-          </motion.aside>
+            </m.div>
+          </m.aside>
         </div>
       </section>
 
       {/* Map placeholder */}
       <section className="bg-cream/50 pb-24 md:pb-32">
         <div className="container-x">
-          <motion.div
+          <m.div
             variants={fadeUp}
             initial="hidden"
             whileInView="visible"
@@ -201,7 +201,7 @@ export default function Contact() {
                 Open in Google Maps
               </a>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </section>
     </>

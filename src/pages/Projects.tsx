@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { motion, AnimatePresence, LayoutGroup } from 'framer-motion'
+import { m, AnimatePresence, LayoutGroup } from 'framer-motion'
 import {
   CTASection,
   FilterBar,
@@ -38,7 +38,7 @@ export default function Projects() {
       {/* Header */}
       <section className="bg-ivory pt-36 pb-12 md:pt-44 md:pb-16">
         <div className="container-x">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
@@ -52,7 +52,7 @@ export default function Projects() {
               A curated selection of homes, villas, and workplaces across India. Filter
               by category to explore the breadth of our work.
             </p>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 
@@ -64,7 +64,7 @@ export default function Projects() {
           </div>
 
           <LayoutGroup>
-            <motion.div
+            <m.div
               layout
               variants={staggerContainer(0.08)}
               initial="hidden"
@@ -73,7 +73,7 @@ export default function Projects() {
             >
               <AnimatePresence mode="popLayout">
                 {filtered.map((project) => (
-                  <motion.div
+                  <m.div
                     key={project.id}
                     layout
                     variants={staggerItem}
@@ -82,10 +82,10 @@ export default function Projects() {
                     exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.3 } }}
                   >
                     <ProjectCard project={project} />
-                  </motion.div>
+                  </m.div>
                 ))}
               </AnimatePresence>
-            </motion.div>
+            </m.div>
           </LayoutGroup>
 
           {filtered.length === 0 && (

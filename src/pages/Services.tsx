@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { Check, Clock } from 'lucide-react'
 import {
   Button,
@@ -44,46 +44,46 @@ export default function Services() {
       {/* Header */}
       <section className="bg-ivory pt-36 pb-16 md:pt-44 md:pb-20">
         <div className="container-x">
-          <motion.div
+          <m.div
             variants={staggerContainer(0.12)}
             initial="hidden"
             animate="visible"
             className="max-w-3xl"
           >
-            <motion.p variants={staggerItem} className="eyebrow mb-5">
+            <m.p variants={staggerItem} className="eyebrow mb-5">
               Our Services
-            </motion.p>
-            <motion.h1
+            </m.p>
+            <m.h1
               variants={staggerItem}
               className="font-serif text-4xl leading-[1.1] sm:text-5xl md:text-6xl"
             >
               Everything your space needs, under one studio
-            </motion.h1>
-            <motion.p variants={staggerItem} className="mt-7 text-lg leading-relaxed text-graphite">
+            </m.h1>
+            <m.p variants={staggerItem} className="mt-7 text-lg leading-relaxed text-graphite">
               From the first conversation to the final styled handover, we offer a
               complete, founder-led design service — so your project stays cohesive,
               accountable, and beautifully executed.
-            </motion.p>
-          </motion.div>
+            </m.p>
+          </m.div>
 
           {/* Quick index */}
-          <motion.div
+          <m.div
             variants={staggerContainer(0.05)}
             initial="hidden"
             animate="visible"
             className="mt-12 flex flex-wrap gap-3"
           >
             {services.map((s) => (
-              <motion.a
+              <m.a
                 key={s.id}
                 variants={staggerItem}
                 href={`#${s.slug}`}
                 className="rounded-full border border-beige bg-cream/50 px-5 py-2.5 text-sm text-charcoal transition-colors hover:border-bronze hover:text-bronze"
               >
                 {s.title}
-              </motion.a>
+              </m.a>
             ))}
-          </motion.div>
+          </m.div>
         </div>
       </section>
 
@@ -102,7 +102,7 @@ export default function Services() {
                 }`}
               >
                 {/* Image */}
-                <motion.div
+                <m.div
                   variants={fadeUp}
                   initial="hidden"
                   whileInView="visible"
@@ -117,30 +117,30 @@ export default function Services() {
                     className="rounded-sm"
                     sizes="(max-width: 1024px) 100vw, 50vw"
                   />
-                </motion.div>
+                </m.div>
 
                 {/* Content */}
-                <motion.div
+                <m.div
                   variants={staggerContainer(0.1)}
                   initial="hidden"
                   whileInView="visible"
                   viewport={viewportOnce}
                 >
-                  <motion.span variants={staggerItem} className="font-serif text-sm text-bronze">
+                  <m.span variants={staggerItem} className="font-serif text-sm text-bronze">
                     {String(i + 1).padStart(2, '0')} / {String(services.length).padStart(2, '0')}
-                  </motion.span>
-                  <motion.h2 variants={staggerItem} className="mt-3 text-3xl md:text-4xl">
+                  </m.span>
+                  <m.h2 variants={staggerItem} className="mt-3 text-3xl md:text-4xl">
                     {service.title}
-                  </motion.h2>
-                  <motion.p variants={staggerItem} className="mt-3 text-base font-medium text-bronze">
+                  </m.h2>
+                  <m.p variants={staggerItem} className="mt-3 text-base font-medium text-bronze">
                     {service.tagline}
-                  </motion.p>
-                  <motion.p variants={staggerItem} className="mt-5 text-base leading-relaxed text-graphite md:text-lg">
+                  </m.p>
+                  <m.p variants={staggerItem} className="mt-5 text-base leading-relaxed text-graphite md:text-lg">
                     {service.overview}
-                  </motion.p>
+                  </m.p>
 
                   {/* Process */}
-                  <motion.div variants={staggerItem} className="mt-9">
+                  <m.div variants={staggerItem} className="mt-9">
                     <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-ash">
                       Our Process
                     </h3>
@@ -159,10 +159,10 @@ export default function Services() {
                         </li>
                       ))}
                     </ol>
-                  </motion.div>
+                  </m.div>
 
                   {/* Deliverables + timeline */}
-                  <motion.div variants={staggerItem} className="mt-9 grid gap-8 sm:grid-cols-2">
+                  <m.div variants={staggerItem} className="mt-9 grid gap-8 sm:grid-cols-2">
                     <div>
                       <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-ash">
                         Deliverables
@@ -190,8 +190,8 @@ export default function Services() {
                         </Button>
                       </div>
                     </div>
-                  </motion.div>
-                </motion.div>
+                  </m.div>
+                </m.div>
               </div>
             </div>
           </section>
@@ -215,7 +215,7 @@ export default function Services() {
               { step: 'Build', body: 'Procurement, on-site execution, and rigorous quality control.' },
               { step: 'Reveal', body: 'Final styling and a clean, documented, move-in-ready handover.' },
             ].map((s, i) => (
-              <motion.div
+              <m.div
                 key={s.step}
                 variants={fadeUp}
                 initial="hidden"
@@ -227,7 +227,7 @@ export default function Services() {
                 <span className="font-serif text-sm text-sand">0{i + 1}</span>
                 <h3 className="mt-3 font-serif text-xl text-ivory">{s.step}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-ivory/65">{s.body}</p>
-              </motion.div>
+              </m.div>
             ))}
           </div>
           <div className="mt-14 flex justify-center">

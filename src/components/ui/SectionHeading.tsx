@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { staggerContainer, staggerItem, viewportOnce } from '../../utils/motion'
 import { cn } from '../../utils/cn'
 
@@ -20,7 +20,7 @@ export function SectionHeading({
   dark = false,
 }: SectionHeadingProps) {
   return (
-    <motion.div
+    <m.div
       variants={staggerContainer(0.14)}
       initial="hidden"
       whileInView="visible"
@@ -32,11 +32,11 @@ export function SectionHeading({
       )}
     >
       {eyebrow && (
-        <motion.p variants={staggerItem} className="eyebrow mb-4">
+        <m.p variants={staggerItem} className="eyebrow mb-4">
           {eyebrow}
-        </motion.p>
+        </m.p>
       )}
-      <motion.h2
+      <m.h2
         variants={staggerItem}
         className={cn(
           'text-3xl leading-tight sm:text-4xl md:text-[2.75rem]',
@@ -44,9 +44,9 @@ export function SectionHeading({
         )}
       >
         {title}
-      </motion.h2>
+      </m.h2>
       {description && (
-        <motion.p
+        <m.p
           variants={staggerItem}
           className={cn(
             'mt-5 text-base leading-relaxed md:text-lg',
@@ -54,8 +54,8 @@ export function SectionHeading({
           )}
         >
           {description}
-        </motion.p>
+        </m.p>
       )}
-    </motion.div>
+    </m.div>
   )
 }
