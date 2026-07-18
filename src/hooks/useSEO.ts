@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { site } from '../data/site'
+import { useSupabase } from '../context/SupabaseContext'
 
 interface SEOOptions {
   title?: string
@@ -30,13 +30,16 @@ function setMeta(selector: string, attr: 'name' | 'property', key: string, conte
  */
 export function useSEO({
   title,
-  description = site.description,
+  description,
   image = 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=80',
   path = '/',
   type = 'website',
   jsonLd,
   noindex = false,
 }: SEOOptions) {
+  const { site } = useSupabase()
+  const activeDescription = description || site.description
+
   // Serialize so a fresh object literal each render doesn't re-run the effect.
   const jsonLdStr = jsonLd ? JSON.stringify(jsonLd) : ''
 
@@ -48,15 +51,15 @@ export function useSEO({
 
     document.title = fullTitle
 
-    setMeta('meta[name="description"]', 'name', 'description', description)
+    setMeta('meta[name="description"]', 'name', 'description', activeDescription)
     setMeta('meta[name="robots"]', 'name', 'robots', noindex ? 'noindex,follow' : 'index,follow')
     setMeta('meta[property="og:title"]', 'property', 'og:title', fullTitle)
-    setMeta('meta[property="og:description"]', 'property', 'og:description', description)
+    setMeta('meta[property="og:description"]', 'property', 'og:description', activeDescription)
     setMeta('meta[property="og:image"]', 'property', 'og:image', image)
     setMeta('meta[property="og:url"]', 'property', 'og:url', url)
     setMeta('meta[property="og:type"]', 'property', 'og:type', type)
     setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', fullTitle)
-    setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', description)
+    setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', activeDescription)
     setMeta('meta[name="twitter:image"]', 'name', 'twitter:image', image)
 
     // Canonical

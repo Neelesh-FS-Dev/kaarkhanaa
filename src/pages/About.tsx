@@ -8,7 +8,7 @@ import {
   StatsSection,
 } from '../components'
 import { useSEO } from '../hooks'
-import { founder } from '../data'
+import { useSupabase } from '../context/SupabaseContext'
 import {
   fadeUp,
   staggerContainer,
@@ -34,6 +34,8 @@ const whyChoose = [
 ]
 
 export default function About() {
+  const { founder } = useSupabase()
+
   useSEO({
     title: 'About — Our Story & Philosophy',
     description:

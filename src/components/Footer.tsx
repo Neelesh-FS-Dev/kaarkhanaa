@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react'
-import { navLinks, site } from '../data/site'
-import { services } from '../data/services'
+import { useSupabase } from '../context/SupabaseContext'
+import { navLinks } from '../data/site'
 import {
   FacebookIcon,
   InstagramIcon,
@@ -9,15 +9,16 @@ import {
   PinterestIcon,
 } from './ui'
 
-const socials = [
-  { Icon: InstagramIcon, href: site.social.instagram, label: 'Instagram' },
-  { Icon: LinkedinIcon, href: site.social.linkedin, label: 'LinkedIn' },
-  { Icon: PinterestIcon, href: site.social.pinterest, label: 'Pinterest' },
-  { Icon: FacebookIcon, href: site.social.facebook, label: 'Facebook' },
-]
-
 export function Footer() {
+  const { site, services } = useSupabase()
   const year = 2026
+
+  const socials = [
+    { Icon: InstagramIcon, href: site.social.instagram, label: 'Instagram' },
+    { Icon: LinkedinIcon, href: site.social.linkedin, label: 'LinkedIn' },
+    { Icon: PinterestIcon, href: site.social.pinterest, label: 'Pinterest' },
+    { Icon: FacebookIcon, href: site.social.facebook, label: 'Facebook' },
+  ]
 
   return (
     <footer className="bg-ink text-ivory">

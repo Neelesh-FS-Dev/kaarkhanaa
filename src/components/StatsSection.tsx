@@ -1,5 +1,5 @@
 import { m } from 'framer-motion'
-import { site } from '../data/site'
+import { useSupabase } from '../context/SupabaseContext'
 import { staggerContainer, staggerItem, viewportOnce } from '../utils/motion'
 import { cn } from '../utils/cn'
 
@@ -10,6 +10,7 @@ export function StatsSection({
   dark?: boolean
   className?: string
 }) {
+  const { site } = useSupabase()
   return (
     <m.div
       variants={staggerContainer(0.12)}

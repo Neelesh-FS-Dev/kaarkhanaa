@@ -9,7 +9,7 @@ import {
   SectionHeading,
 } from '../components'
 import { useSEO } from '../hooks'
-import { services } from '../data'
+import { useSupabase } from '../context/SupabaseContext'
 import {
   fadeUp,
   staggerContainer,
@@ -18,6 +18,8 @@ import {
 } from '../utils/motion'
 
 export default function Services() {
+  const { services } = useSupabase()
+
   useSEO({
     title: 'Services — What We Offer',
     description:

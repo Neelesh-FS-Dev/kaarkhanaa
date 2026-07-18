@@ -1,11 +1,12 @@
 import { m } from 'framer-motion'
-import { founder } from '../data/founder'
+import { useSupabase } from '../context/SupabaseContext'
 import { LazyImage } from './ui/LazyImage'
 import { Button } from './ui/Button'
 import { fadeUp, staggerContainer, staggerItem, viewportOnce } from '../utils/motion'
 
 /** Founder introduction block used on the Home page. */
 export function FounderCard() {
+  const { founder } = useSupabase()
   return (
     <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
       <m.div

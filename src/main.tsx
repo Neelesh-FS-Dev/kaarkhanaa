@@ -7,13 +7,16 @@ import './index.css'
 import { AppRoutes } from './routes'
 import { MotionProvider } from './utils/motion-config'
 import { ErrorBoundary } from './components/ErrorBoundary'
+import { SupabaseProvider } from './context/SupabaseContext'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ErrorBoundary>
       <BrowserRouter>
         <MotionProvider>
-          <AppRoutes />
+          <SupabaseProvider>
+            <AppRoutes />
+          </SupabaseProvider>
         </MotionProvider>
       </BrowserRouter>
       <Analytics />

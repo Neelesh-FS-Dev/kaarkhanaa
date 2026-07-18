@@ -8,7 +8,7 @@ import {
   PinterestIcon,
 } from '../components/ui'
 import { useSEO } from '../hooks'
-import { site } from '../data'
+import { useSupabase } from '../context/SupabaseContext'
 import {
   fadeUp,
   staggerContainer,
@@ -16,14 +16,16 @@ import {
   viewportOnce,
 } from '../utils/motion'
 
-const socials = [
-  { Icon: InstagramIcon, href: site.social.instagram, label: 'Instagram' },
-  { Icon: LinkedinIcon, href: site.social.linkedin, label: 'LinkedIn' },
-  { Icon: PinterestIcon, href: site.social.pinterest, label: 'Pinterest' },
-  { Icon: FacebookIcon, href: site.social.facebook, label: 'Facebook' },
-]
-
 export default function Contact() {
+  const { site } = useSupabase()
+
+  const socials = [
+    { Icon: InstagramIcon, href: site.social.instagram, label: 'Instagram' },
+    { Icon: LinkedinIcon, href: site.social.linkedin, label: 'LinkedIn' },
+    { Icon: PinterestIcon, href: site.social.pinterest, label: 'Pinterest' },
+    { Icon: FacebookIcon, href: site.social.facebook, label: 'Facebook' },
+  ]
+
   useSEO({
     title: 'Contact — Book a Consultation',
     description:

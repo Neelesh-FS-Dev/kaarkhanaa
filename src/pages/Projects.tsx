@@ -6,10 +6,13 @@ import {
   ProjectCard,
 } from '../components'
 import { useSEO } from '../hooks'
-import { projects, projectCategories, type ProjectFilter } from '../data/projects'
+import { useSupabase } from '../context/SupabaseContext'
+import { projectCategories, type ProjectFilter } from '../data/projects'
 import { staggerContainer, staggerItem } from '../utils/motion'
 
 export default function Projects() {
+  const { projects } = useSupabase()
+
   useSEO({
     title: 'Projects — Our Portfolio',
     description:
@@ -26,11 +29,11 @@ export default function Projects() {
       c[cat] = projects.filter((p) => p.category === cat).length
     }
     return c
-  }, [])
+  }, [projects])
 
   const filtered = useMemo(
     () => (filter === 'All' ? projects : projects.filter((p) => p.category === filter)),
-    [filter],
+    [filter, projects],
   )
 
   return (

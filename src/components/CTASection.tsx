@@ -2,7 +2,7 @@ import { m } from 'framer-motion'
 import { LazyImage } from './ui/LazyImage'
 import { Button } from './ui/Button'
 import { fadeUp, viewportOnce } from '../utils/motion'
-import { site } from '../data/site'
+import { useSupabase } from '../context/SupabaseContext'
 
 interface CTASectionProps {
   eyebrow?: string
@@ -17,6 +17,7 @@ export function CTASection({
   description = 'Tell us about your home or workspace. We’ll arrange a consultation with Aditi to explore how Kaarkhanaa can bring your vision to life.',
   image = 'photo-1600607687939-ce8a6c25118c',
 }: CTASectionProps) {
+  const { site } = useSupabase()
   return (
     <section className="relative overflow-hidden bg-ink text-ivory">
       <div className="absolute inset-0">

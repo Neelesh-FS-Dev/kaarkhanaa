@@ -9,7 +9,7 @@ import {
   SectionHeading,
 } from '../components'
 import { useSEO } from '../hooks'
-import { getProjectBySlug, getRelatedProjects } from '../data/projects'
+import { useSupabase } from '../context/SupabaseContext'
 import { img } from '../utils/images'
 import {
   fadeUp,
@@ -21,6 +21,7 @@ import NotFound from './NotFound'
 
 export default function ProjectDetail() {
   const { slug } = useParams<{ slug: string }>()
+  const { getProjectBySlug, getRelatedProjects, loading } = useSupabase()
   const project = slug ? getProjectBySlug(slug) : undefined
 
   useSEO({
@@ -42,7 +43,16 @@ export default function ProjectDetail() {
       : undefined,
   })
 
-  if (!project) return <NotFound />
+  if (!project) {
+    if (loading) {
+      return (
+        <div className="flex min-h-[60vh] items-center justify-center">
+          <div className="h-8 w-8 animate-spin rounded-full border-2 border-sand border-t-bronze" />
+        </div>
+      )
+    }
+    return <NotFound />
+  }
 
   const related = getRelatedProjects(project, 3)
   const facts = [

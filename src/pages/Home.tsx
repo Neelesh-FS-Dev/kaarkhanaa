@@ -10,7 +10,7 @@ import {
   TestimonialCard,
 } from '../components'
 import { useSEO } from '../hooks'
-import { getFeaturedProjects, services, site, testimonials } from '../data'
+import { useSupabase } from '../context/SupabaseContext'
 import { img } from '../utils/images'
 import {
   easeLuxe,
@@ -23,6 +23,8 @@ import {
 const HERO_IMAGE = 'photo-1618221195710-dd6b41faaea6'
 
 export default function Home() {
+  const { getFeaturedProjects, services, site, testimonials } = useSupabase()
+  
   useSEO({
     description:
       'Kaarkhanaa by Aditi Jain — a premium, founder-led interior design studio crafting thoughtfully designed homes and offices. 150+ projects across Delhi NCR, Rajasthan & Maharashtra.',

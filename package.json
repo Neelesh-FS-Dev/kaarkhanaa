@@ -6,13 +6,17 @@
   "scripts": {
     "dev": "vite",
     "sitemap": "node scripts/generate-sitemap.mjs",
-    "prebuild": "node scripts/generate-sitemap.mjs",
+    "prebuild": "npm run db:fetch && node scripts/generate-sitemap.mjs",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "db:seed": "tsx scripts/seed-supabase.ts",
+    "db:fetch": "tsx scripts/fetch-supabase.ts"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.110.7",
     "@vercel/analytics": "^2.0.1",
+    "@vercel/blob": "^2.6.1",
     "@vercel/speed-insights": "^2.0.0",
     "framer-motion": "^12.40.0",
     "lucide-react": "^1.17.0",
@@ -33,6 +37,7 @@
     "globals": "^17.6.0",
     "rollup-plugin-visualizer": "^7.0.1",
     "tailwindcss": "^4.3.0",
+    "tsx": "^4.23.1",
     "typescript": "~6.0.2",
     "typescript-eslint": "^8.59.2",
     "vite": "^8.0.12"

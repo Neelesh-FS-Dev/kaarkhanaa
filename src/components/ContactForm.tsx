@@ -1,7 +1,7 @@
 import { cloneElement, useState, type FormEvent } from 'react'
 import { m, AnimatePresence } from 'framer-motion'
 import { Check, Loader2 } from 'lucide-react'
-import { services } from '../data/services'
+import { useSupabase } from '../context/SupabaseContext'
 import { cn } from '../utils/cn'
 import { easeLuxe } from '../utils/motion'
 
@@ -38,6 +38,7 @@ const fieldClass =
 const labelClass = 'block text-xs font-medium uppercase tracking-[0.14em] text-graphite'
 
 export function ContactForm() {
+  const { services, submitInquiry } = useSupabase()
   const [form, setForm] = useState<FormState>(initial)
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({})
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success'>('idle')
@@ -59,15 +60,18 @@ export function ContactForm() {
     return Object.keys(next).length === 0
   }
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
     if (!validate()) return
     setStatus('submitting')
-    // No backend — simulate a request, then show confirmation.
-    window.setTimeout(() => {
+    const success = await submitInquiry(form)
+    if (success) {
       setStatus('success')
       setForm(initial)
-    }, 1100)
+    } else {
+      setStatus('idle')
+      alert('Failed to send enquiry. Please check your connection or contact the studio directly via phone/email.')
+    }
   }
 
   return (

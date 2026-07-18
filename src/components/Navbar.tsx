@@ -2,12 +2,14 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, m } from 'framer-motion'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
-import { navLinks, site } from '../data/site'
+import { navLinks } from '../data/site'
+import { useSupabase } from '../context/SupabaseContext'
 import { cn } from '../utils/cn'
 import { easeLuxe } from '../utils/motion'
 import { Button } from './ui'
 
 export function Navbar() {
+  const { site } = useSupabase()
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const { pathname } = useLocation()
